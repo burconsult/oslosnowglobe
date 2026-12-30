@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.vercel/
+dist/
+photos/
+*.mp4
+*.zip
+competition/astra/Oslo-postcard.png
+competition/astra/entry.md

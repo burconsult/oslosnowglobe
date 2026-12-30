@@ -1,0 +1,263 @@
+/* The controls float over the actual room. Keep the middle of the glass clear. */
+:root {
+  --ink: #fff8e9;
+  --gold: #f9d49b;
+  --red: #b22732;
+  --line: #fff2d838;
+  --top: max(22px, env(safe-area-inset-top));
+  --side: max(26px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --bottom: max(24px, env(safe-area-inset-bottom));
+  --dock: 60px;
+  color: var(--ink);
+  font: 500 15px/1.35 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+* { box-sizing: border-box; margin: 0 }
+[hidden], .photo #controls > :not(#develop, #paper, #toast),
+[data-view="tour"] :is(.bar, #moods), [data-view="jump"] :is(.bar, #moods),
+body:not([data-view="globe"]) .identity { display: none !important }
+html, body { height: 100%; background: #140f16; overflow: hidden; overscroll-behavior: none }
+.symbols { position: absolute; width: 0; height: 0 }
+svg { flex: none; width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.75; pointer-events: none }
+#stage canvas { display: block; position: fixed; inset: 0; touch-action: none; cursor: grab }
+#stage canvas:active { cursor: grabbing }
+#intro {
+  position: fixed; inset: 0; z-index: 5; display: grid; justify-items: center;
+  align-content: center; background: radial-gradient(ellipse at 50% 66%, #41272a 0%, #1b181f 52%, #100e17);
+  text-align: center; transition: opacity .55s ease, visibility .55s;
+}
+#intro .rose { width: 48px; height: 48px; color: var(--gold); animation: glow 1.8s ease-in-out infinite alternate }
+@keyframes glow { from { opacity: .48 } to { opacity: 1; filter: drop-shadow(0 0 14px #ffe3a752) } }
+#intro h1, .identity span, h2 { font: 400 44px/1.09 "Iowan Old Style", "Palatino Linotype", Georgia, serif; letter-spacing: -.025em }
+#intro h1 { font-size: 64px; margin: 18px 0 9px }
+#startup { font-size: 14px; letter-spacing: .012em; max-width: min(335px, 90vw); color: #efe7dddb }
+#fallback { display: flex; gap: 12px; align-items: center; margin: 20px 0 0 }
+#fallback button { background: var(--red) }
+#fallback a { color: var(--ink) }
+.ready #intro { opacity: 0; visibility: hidden; pointer-events: none }
+.ready #intro .rose, .failed #intro .rose { animation: none }
+#controls { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(180deg, #10081066, transparent 15%, transparent 76%, #0f091459) }
+#controls > * { pointer-events: auto }
+#controls > header { pointer-events: none }
+header {
+  position: absolute; display: flex; align-items: center; justify-content: space-between;
+  left: var(--side); right: var(--side); top: var(--top);
+}
+header > * { pointer-events: auto }
+header .identity { display: flex; align-items: center; gap: 12px; text-shadow: 0 2px 12px #10070a99; pointer-events: none }
+.identity .rose { width: 29px; height: 29px; color: var(--ink); filter: drop-shadow(0 1px 4px #10070a66) }
+.identity span { font-size: 36px }
+.identity time { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .04em; border-left: 1px solid #fff4d968; padding-left: 12px; margin-top: 4px }
+.glass {
+  display: flex; align-items: center; padding: 6px; border: 1px solid var(--line);
+  background: linear-gradient(156deg,#302324db,#181620e8);
+  box-shadow: inset 0 1px #fffbe80d, 0 5px 18px #12060236;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 40px;
+}
+button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 8px;
+  padding: 0 15px; height: 44px; cursor: pointer; color: inherit; background: transparent;
+  font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap;
+  border: none; border-radius: 30px; transition: background-color .15s, color .15s, transform .15s;
+  touch-action: manipulation;
+}
+button:active:not(:disabled) { transform: scale(.96) }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px }
+.primary { background: var(--ink); color: #331a1a }
+.primary:focus-visible { outline-color: var(--red) }
+#tour { background: #ab2430; color: #fff9f0; box-shadow: inset 0 1px #fff3, 0 2px 6px #0e03074d; padding-inline: 20px }
+#tour svg { width: 16px }
+button[aria-pressed=true] { background-color: #fae1bd2e; color: var(--gold) }
+#tools, #moods { display: flex; align-items: center; gap: 8px }
+#moods { gap: 2px; padding: 4px }
+#moods button { height: 34px; font-size: 13px; padding: 0 12px; gap: 6px }
+#moods svg { width: 17px; height: 17px }
+#moods [aria-pressed=true] { background: var(--ink); color: #361f1a }
+#sound[aria-pressed=true] { background: var(--gold); color: #241722 }
+.round { width: 44px; height: 44px; padding: 0 }
+#back, #live { padding: 0 17px }
+.bar, #player, #race, #develop .tools {
+  position: fixed; bottom: var(--bottom); left: 50%; translate: -50% 0;
+  max-width: calc(100vw - 24px); gap: 2px; min-height: var(--dock);
+}
+.bar { padding-inline: 7px 11px }
+.bar > button:not(#tour) svg { color: var(--gold) }
+#toast, #hint, #label {
+  position: fixed; width: max-content; max-width: calc(100vw - 32px); text-align: center;
+  font-size: 14px; font-weight: 600; text-shadow: 0 1px 5px #000, 0 1px 14px #0009;
+  opacity: 0; transition: opacity .28s; pointer-events: none; left: 50%; translate: -50% 0;
+}
+#toast { top: calc(var(--top) + 58px); padding: 9px 16px; background: #140e15d9; border-radius: 18px }
+#hint { bottom: calc(var(--bottom) + var(--dock) + 11px) }
+#label { left: 0; top: 0; translate: none; font-size: 13px; background: #18131be6; padding: 7px 12px; border-radius: 9px; transition-duration: .12s }
+:is(#toast,#hint,#label).on { opacity: 1 }
+#controls > #card {
+  position: absolute; bottom: calc(var(--bottom) + var(--dock) + 26px); left: var(--side);
+  text-shadow: 0 1px 15px #000b, 0 2px 4px #14050dc7; width: min(460px, 100vw - 2 * var(--side));
+  pointer-events: none; animation: raise .3s ease both;
+}
+@keyframes raise { from { opacity: 0; transform: translateY(7px) } to { opacity: 1; transform: none } }
+#card > div { display: flex; align-items: center; gap: 18px; justify-content: space-between }
+#card h2 { font-size: clamp(30px, 4vw, 44px) }
+#card h3 { margin: 4px 0 8px; font-size: 15px; color: var(--gold); letter-spacing: .01em }
+#card p { max-width: 42ch; font-size: 15px; line-height: 1.48; text-wrap: pretty }
+#placeArrows { padding: 1px; pointer-events: auto; flex: none }
+#placeArrows button, #player button:not(.round) { width: 40px; padding: 0; height: 40px }
+[data-view="place"] #controls { background: linear-gradient(#12091366,transparent 17%,transparent 49%,#0c070fbd 89%,#0c070fe6) }
+dialog { margin: auto; color: var(--ink); max-width: calc(100% - 28px); max-height: calc(100% - 32px); overscroll-behavior: contain }
+dialog::backdrop { background: #0e070f87; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px) }
+dialog:not([open]) { display: none !important }
+#atlas { width: 580px; border-radius: 24px; padding: 22px; background: #201923f5; display: block }
+.heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px }
+#atlas h2 { font-size: 32px }
+#closeAtlas { width: 40px; height: 40px }
+#landmarks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px }
+#landmarks button { border-radius: 10px; text-align: left; justify-content: start; padding: 10px; height: auto; gap: 12px }
+#landmarks span { font-weight: 600 }
+#landmarks small { display: block; font-size: 12px; font-weight: 500; color: #dfd5cb; margin-top: 1px }
+#landmarks kbd { font-size: 13px; font-weight: 500; color: var(--gold); border: 1px solid var(--line); border-radius: 6px; text-align: center; min-width: 26px; padding: 4px }
+#landmarks button[aria-current] { background: #f9d49b18 }
+#player, #race { width: 488px; padding: 7px 10px; min-height: 72px }
+.track { flex: 1; min-width: 0; padding: 0 12px }
+.track strong { font-weight: 600; font-size: 15px }
+.tourLabel { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 5px }
+#elapsed { color: var(--gold); font-variant-numeric: tabular-nums; font-size: 12px }
+#chapters { display: flex; margin: -2px -1.5px -4px }
+#chapters button { height: 25px; padding: 0; border-radius: 4px; flex: 1 }
+#chapters button::after { content: ''; width: calc(100% - 3px); height: 4px; background: linear-gradient(to right,var(--gold) var(--played,0%),#fff3df40 0%); border-radius: 4px }
+#chapters button[aria-current]::after { height: 6px }
+#chapters button:focus-visible::after, #chapters button:hover::after { background: white }
+#race { width: 442px; padding-right: 8px }
+#race .track { display: grid; align-items: center; gap: 4px; padding-left: 16px }
+#meter { height: 8px; background: #ffffff36; border-radius: 8px; position: relative; margin: 5px 0 }
+#meter div { position: absolute; right: 0; width: 9%; height: 100%; border-radius: 4px; background: var(--gold) }
+#meter i { position: absolute; height: 16px; width: 4px; background: white; border-radius: 3px; top: -4px; translate: -50% 0; z-index: 1; box-shadow: 0 0 4px #161011 }
+#best { font-size: 13px; color: var(--gold) }
+#takeoff { min-width: 116px; font-size: 16px }
+#takeoff.now { background: var(--gold) }
+#develop { position: absolute; top: var(--top); left: var(--side) }
+.photo #controls { background: none }
+#develop b { font-weight: 600 }
+#paper { border: none; background: none; width: 100%; outline: none }
+#print { display: block; width: auto; height: auto; max-width: min(100%,1100px); max-height: 70dvh; margin: 8px auto 18px; border-radius: 3px }
+#paper .glass { width: min(100%, 540px); margin: auto }
+#paper input { font: inherit; font-size: 16px; flex: 1; min-width: 0; padding: 10px; background: none; border: none; border-radius: 6px; color: var(--ink); user-select: text }
+#paper input::placeholder { color: #fff8e9b0 }
+#paper #closePrint { padding: 10px }
+@media (hover:hover) {
+  button:hover:not(:disabled) { background-color: #fff3dd20 }
+  .round.glass:hover, #back:hover, #live:hover { border-color: var(--gold) }
+  button.primary:hover:not(:disabled) { background: #ffe3b4 }
+  #tour:hover { background: #c42c37 }
+}
+@media (max-width: 780px) {
+  :root { --side: max(16px,env(safe-area-inset-left),env(safe-area-inset-right)); --top: max(16px,env(safe-area-inset-top)); --bottom: max(17px,env(safe-area-inset-bottom)) }
+  #tools { gap: 6px }
+  #moods span { display: none }
+  #moods button { width: 34px; padding: 0 }
+  .bar > button { padding-inline: 11px }
+  .bar #tour { padding-inline: 14px }
+  #card h2 { font-size: 32px }
+}
+@media (max-width: 600px) {
+  :root { --dock: 72px }
+  .identity { gap: 8px !important }
+  .identity span { font-size: 29px }
+  .identity .rose { width: 22px; height: 22px }
+  .identity time { display: none }
+  .bar { width: min(440px,100vw - 24px); padding: 5px; border-radius: 24px }
+  .bar > button, .bar #tour { display: flex; justify-content: center; flex: 1; padding: 0 2px; height: 59px; font-size: 12px; gap: 4px; flex-direction: column; border-radius: 19px }
+  .bar #tour { flex: 1.24; font-size: 11.5px }
+  #tour svg { width: 18px }
+  #atlas { width: 350px; padding: 16px }
+  #atlas .heading { margin-bottom: 8px }
+  #landmarks { grid-template-columns: 1fr }
+  #landmarks button { padding-block: 8px }
+  #controls #card { bottom: calc(var(--bottom) + var(--dock) + 19px) }
+  #card > div { gap: 6px }
+  #card h2 { font-size: clamp(23px, 7vw, 32px) }
+  #card p { font-size: 14px; line-height: 1.4 }
+  #card h3 { font-size: 14px }
+  #hint { font-size: 13px; bottom: calc(var(--bottom) + var(--dock) + 16px) }
+  #player { border-radius: 22px; padding-inline: 8px }
+  #player .track { padding: 0 6px }
+  #stopName { font-size: 14px }
+  #elapsed { font-size: 11px }
+  #develop .tools { min-height: 56px; width: max-content }
+  #develop .tools button { padding: 0 10px; gap: 5px; font-size: 13px }
+  #develop .tools button svg { width: 16px }
+  #race { border-radius: 24px }
+  #takeoff { min-width: 98px; font-size: 15px }
+  #cue { font-size: 14px }
+  #paper #sendPrint span { display: none }
+  #paper #sendPrint { width: 44px; padding: 0 }
+}
+@media (max-width: 370px) {
+  :root { --side: 10px }
+  #moods button { width: 29px }
+  .identity .rose, #develop .tools svg { display: none }
+  .bar { width: calc(100vw - 12px); max-width: none }
+  .bar #tour { font-size: 10.8px }
+  #player #elapsed { display: none }
+  #placeArrows button { width: 34px }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  :root { --top: max(9px,env(safe-area-inset-top)); --bottom: max(9px,env(safe-area-inset-bottom)); --dock: 48px }
+  .identity span { font-size: 28px }
+  .bar, #develop .tools { padding: 3px 5px }
+  .bar button, #tour, #develop .tools button { font-size: 13px; height: 38px; padding-inline: 11px }
+  #moods span, #hint, #card p { display: none }
+  #controls #card { bottom: calc(var(--bottom) + var(--dock) + 7px); width: min(360px,90vw) }
+  #card h2 { font-size: 26px }
+  #card h3 { margin: 0; font-size: 13px }
+  #player,#race { min-height: 55px; padding: 4px 7px }
+  #toast { top: var(--top); font-size: 12px; max-width: 42vw }
+  #print { max-height: 60dvh; margin: 0 auto 10px }
+}
+@media (max-width: 600px) and (max-height: 600px) and (orientation: landscape) {
+  .bar > button, .bar #tour { height: 40px; flex-direction: row; font-size: 11px }
+  .bar > button svg, .bar #tour svg { width: 15px }
+}
+#controls #credits {
+  position: fixed; bottom: var(--bottom); left: var(--side); right: var(--side);
+  height: var(--dock); display: flex; align-items: center; justify-content: space-between;
+  pointer-events: none; font-size: 13px; font-weight: 500;
+}
+#credits a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 0 4px; min-height: 38px; border-radius: 6px; pointer-events: auto;
+  color: var(--ink); text-decoration: none; text-shadow: 0 1px 5px #13080d, 0 2px 14px #090407;
+}
+#credits a:hover, #credits a:focus-visible { color: var(--gold) }
+#credits strong, #source { font-weight: 650 }
+#credits svg { width: 13px; height: 13px; stroke-width: 2; color: var(--gold); filter: drop-shadow(0 1px 3px #13080d) }
+#source svg:first-child { width: 17px; height: 17px; margin-right: 2px; color: inherit }
+#sound[data-audio=waiting] { color: var(--gold) }
+@media (min-width: 820px) {
+  #sound[data-audio=waiting] { width: auto; padding: 0 15px; font-size: 13px }
+}
+@media (max-width: 819px) {
+  #sound span { display: none }
+  [data-view="tour"] #sound[data-audio=waiting] { width: auto; padding: 0 12px; font-size: 12px }
+  [data-view="tour"] #sound[data-audio=waiting] span { display: inline }
+}
+@media (max-width: 960px) {
+  body:not(.photo) { --creditHeight: 38px; --bottom: calc(var(--creditHeight) + env(safe-area-inset-bottom)) }
+  #controls #credits {
+    bottom: env(safe-area-inset-bottom); height: var(--creditHeight);
+    justify-content: center; gap: 10px; font-size: 12px;
+  }
+  #credits a { min-height: var(--creditHeight) }
+  #credits a + a::before { content: ""; width: 1px; height: 12px; margin-right: 10px; background: #fff5dc66 }
+  #source svg:first-child { display: none }
+}
+@media (max-width: 960px) and (max-height: 600px) and (orientation: landscape) {
+  body:not(.photo) { --creditHeight: 27px }
+  #controls #credits { font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}

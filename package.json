@@ -1,0 +1,20 @@
+{
+  "name": "oslo-snow-globe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "stage": "npm run build && node scripts/stage.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/check.mjs",
+    "film": "node scripts/render.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "three": "0.175.0",
+    "three-gpu-pathtracer": "0.0.23",
+    "three-mesh-bvh": "0.8.3"
+  }
+}

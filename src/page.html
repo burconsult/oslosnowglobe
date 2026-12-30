@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171218">
+<title>Oslo, a snow globe</title>
+<meta name="description" content="Shake the snow from Oslo’s rooftops, ride the blue tram and jump at Holmenkollen. An interactive Norwegian winter made entirely in code.">
+<meta property="og:title" content="Oslo, a snow globe">
+<meta property="og:description" content="Ride the tram, launch from Holmenkollen and shake the globe to reveal a winter star.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://oslosnowglobe.vercel.app/cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="A bright eight-pointed star made of snow above miniature Oslo under the northern lights.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@burconsult">
+<meta name="author" content="burconsult">
+<meta property="og:url" content="https://oslosnowglobe.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='14' r='12' fill='%23294f8f'/><path d='M5 18q11-5 22 0a12 12 0 0 1-22 0' fill='%23fff'/><path d='M7 25h18l2 5H5z' fill='%239e1f26'/></svg>">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="roseIcon" viewBox="0 0 15 15"><path id="rosePath" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="sunset" viewBox="0 0 24 24"><path d="M6 15a6 6 0 0 1 12 0M2 15h20M5 19h14m-10 3h6M12 3v2M3.5 7.5 5 9m14 0 1.5-1.5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 15.3A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.8Z M17 2.5v6m-3-3h6"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3.5 7H7l1.7-3h6.6L17 7h3.5A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-10A1.5 1.5 0 0 1 3.5 7Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+  <symbol id="backIcon" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="prevIcon" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="nextIcon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="flake" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9 4l3 3 3-3M9 20l3-3 3 3M3.5 10.6 7.7 9.5 6.6 5.4m10.8 13.2-1.1-4.1 4.2-1.1m-17 0 4.2 1.1-1.1 4.1M17.4 5.4l-1.1 4.1 4.2 1.1"/></symbol>
+  <symbol id="tram" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="13" rx="3"/><path d="M5 12h14M9 15h.1m5.8 0h.1M9 18l-3 4m9-4 3 4M8 2h8m-4 0v3"/></symbol>
+  <symbol id="hill" viewBox="0 0 24 24"><circle cx="18.7" cy="4.7" r="2"/><path d="m3 21 17-6 1.5-1.5m-14.5 4L15 8 9 7l-4 5m5 2 9-4"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="post" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M2 7l10 7L22 7"/></symbol>
+</svg>
+
+<div id="stage"></div>
+<section id="intro" role="status">
+  <svg class="rose"><use href="#roseIcon"/></svg>
+  <h1>Oslo</h1>
+  <p id="startup">Lighting the windows…</p>
+  <div id="fallback" hidden>
+    <button onclick="location.reload()">Try again</button>
+    <a href="https://github.com/burconsult/oslosnowglobe/releases/download/v1.0.0/Oslo-Winter-Tour.mp4" target="_blank" rel="noopener noreferrer">Download the 1080p film</a>
+  </div>
+  <noscript>Turn on JavaScript to explore the globe.</noscript>
+</section>
+
+<main id="controls" hidden>
+  <header>
+    <div class="identity">
+      <svg class="rose"><use href="#roseIcon"/></svg>
+      <span>Oslo</span><time id="clock" title="Local time in Oslo"></time>
+    </div>
+    <button id="back" class="glass" hidden><svg><use href="#backIcon"/></svg><span>Globe</span></button>
+    <div id="tools">
+      <div class="glass" id="moods" role="group" aria-label="Light">
+        <button data-mood="day" aria-label="Day" title="Day"><svg><use href="#sun"/></svg><span>Day</span></button>
+        <button data-mood="dusk" aria-label="Dusk" title="Dusk"><svg><use href="#sunset"/></svg><span>Dusk</span></button>
+        <button data-mood="night" aria-label="Night" title="Night"><svg><use href="#moon"/></svg><span>Night</span></button>
+      </div>
+      <button class="round glass" id="sound" aria-label="Music box" aria-pressed="true" title="Mute sound (M)"><svg><use href="#note"/></svg><span hidden>Play sound</span></button>
+      <button class="round glass" id="photo" aria-label="Take a photo" title="Take a photo (P)"><svg><use href="#camera"/></svg></button>
+    </div>
+  </header>
+  <div id="toast" role="status"></div>
+  <div id="label"></div>
+  <div id="hint"></div>
+
+  <section id="card" hidden aria-live="polite">
+    <div><h2></h2><div id="placeArrows" class="glass">
+      <button id="prevPlace" aria-label="Previous landmark"><svg><use href="#prevIcon"/></svg></button>
+      <button id="nextPlace" aria-label="Next landmark"><svg><use href="#nextIcon"/></svg></button>
+    </div></div>
+    <h3></h3><p></p>
+  </section>
+
+  <nav class="bar glass" aria-label="Explore Oslo">
+    <button id="tour" class="primary" title="Start tour (G)"><svg><use href="#playIcon"/></svg><span>Grand tour</span></button>
+    <button id="shake" title="Shake the globe (Space)"><svg><use href="#flake"/></svg><span>Shake</span></button>
+    <button id="places" aria-haspopup="dialog" title="Visit a landmark"><svg><use href="#map"/></svg><span>Places</span></button>
+    <button id="ride" aria-pressed="false" title="Ride the tram (T)"><svg><use href="#tram"/></svg><span>Tram</span></button>
+    <button id="jump" title="Ski jump (J)"><svg><use href="#hill"/></svg><span>Ski jump</span></button>
+  </nav>
+
+  <section id="player" class="glass" hidden aria-label="Grand tour">
+    <button id="play" class="round primary" aria-label="Pause tour"><svg><use href="#pauseIcon"/></svg></button>
+    <div class="track"><div class="tourLabel"><strong id="stopName" aria-live="polite"></strong><time id="elapsed"></time></div>
+      <div id="chapters" role="group" aria-label="Tour stops"></div>
+    </div>
+    <button id="previous" aria-label="Previous stop"><svg><use href="#prevIcon"/></svg></button>
+    <button id="next" aria-label="Next stop"><svg><use href="#nextIcon"/></svg></button>
+  </section>
+
+  <footer id="credits">
+    <a id="creator" href="https://x.com/burconsult" target="_blank" rel="noopener noreferrer" aria-label="Made by burconsult on X"><span>Made by <strong>burconsult</strong></span><svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a id="source" href="https://github.com/burconsult/oslosnowglobe" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"><svg aria-hidden="true"><use href="#code"/></svg>GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+  </footer>
+
+  <section id="race" class="glass" hidden aria-label="Holmenkollen ski jump">
+    <div class="track"><strong id="cue" role="status"></strong>
+      <div id="meter"><i></i><div></div></div><small id="best"></small>
+    </div>
+    <button id="takeoff" class="primary">Jump</button>
+  </section>
+
+  <dialog id="atlas" class="glass" aria-labelledby="atlasTitle">
+    <div class="heading"><h2 id="atlasTitle">Explore Oslo</h2>
+      <button id="closeAtlas" aria-label="Close landmarks"><svg><use href="#cross"/></svg></button></div>
+    <div id="landmarks"></div>
+  </dialog>
+
+  <section id="develop" hidden aria-label="Photography">
+    <button id="live" class="glass"><svg><use href="#backIcon"/></svg>Back</button>
+    <div class="tools glass">
+      <button id="refine" title="Trace the light through the scene"><svg><use href="#sun"/></svg><b>Develop</b></button>
+      <button id="postcard"><svg><use href="#post"/></svg>Postcard</button>
+      <button id="save" class="primary"><svg><use href="#saveIcon"/></svg>Save photo</button>
+    </div>
+  </section>
+
+  <dialog id="paper" aria-label="Your postcard">
+    <canvas id="print"></canvas>
+    <div class="glass">
+      <button id="closePrint" aria-label="Back to photo"><svg><use href="#backIcon"/></svg></button>
+      <input id="greeting" placeholder="Greetings from Oslo" aria-label="Postcard greeting" maxlength="48" autocomplete="off">
+      <button class="primary" id="sendPrint" aria-label="Save postcard"><svg><use href="#saveIcon"/></svg><span>Save postcard</span></button>
+    </div>
+  </dialog>
+</main>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
