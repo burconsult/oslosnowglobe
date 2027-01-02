@@ -1,10 +1,14 @@
 # Making Oslo, a snow globe
 
-I started with a working snow globe and room that I had built with Opus 5.6. [My first post](https://x.com/burconsult/status/2135171653176848402) shows that version. I used GPT-6.3 Astra in Codex to turn it into a film and then worked with Codex to make the tour playable inside the scene.
+I built the original globe and room with Opus 5.6. I then used Astra 6.3 in Codex to rework and improve the project, from rendering the first films to making the tour playable in the browser. [My first post](https://x.com/burconsult/status/2135171653176848402) shows the earlier version.
 
-## Selected prompts
+## Initial prompt
 
-These are the creative prompts for the film, in order. Each request built on the code already in the project.
+*Reconstructed from my original brief.*
+
+> Create a photorealistic 3D snow globe of Oslo, featuring the city’s most iconic landmarks in miniature, with realistic glass, warm lighting and gently falling snow. Everything should be made with code.
+
+## Follow-up prompts for the film
 
 > I want to post this on X, render a video tour of the snowglobe and the room in 1080p
 

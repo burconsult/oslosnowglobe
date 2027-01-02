@@ -6,6 +6,8 @@ A Norwegian winter in one HTML file. Go inside the glass, catch the blue tram an
 
 ![A star made of snow beneath the northern lights, above miniature Oslo](competition/astra/cover.jpg)
 
+I built the original globe and room with Opus 5.6. I then used Astra 6.3 in Codex to rework and improve the project, from rendering the first films to making the tour playable in the browser. [Read the prompts and process notes](competition/astra/prompts.md).
+
 Open [index.html](index.html) in a browser with WebGL 2 and hardware acceleration. The entire scene runs offline. The image above is a frame from the renderer and is only used for sharing.
 
 ## A first visit
@@ -84,4 +86,4 @@ npm run film -- --audio my-soundtrack.m4a --out oslo-with-audio.mp4
 - [The tram](src/tram.js), its headlights and [the camera](src/views.js) follow the same track. [The skier](src/skier.js) moves from a tuck into a V, a staggered landing and a wave after a long jump.
 - [The glass pass](src/globe.js) combines reflection, refraction, shading and depth of field. [Photo mode](src/photo.js) can freeze the scene and use a GPU path tracer.
 
-I built the original globe and room with Opus 5.6 and used GPT-6.3 Astra in Codex for the first film tours. I then worked with Codex to bring the tour inside the globe and build this interactive edition. [Selected project prompts and process notes](competition/astra/prompts.md) document the collaboration. Runtime libraries are Three.js, three-mesh-bvh and three-gpu-pathtracer. Their notices are included in the built page.
+Runtime libraries are Three.js, three-mesh-bvh and three-gpu-pathtracer. Their notices are included in the built page.
